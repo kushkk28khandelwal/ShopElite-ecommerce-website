@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopElite - Premium E-Commerce Store</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top Banner -->
+<div class="top-banner">
+    <p><i class="fas fa-truck"></i> Free Shipping on Orders Over ₹999 | <i class="fas fa-shield-alt"></i> 100% Secure Checkout</p>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <div class="logo-area">
+        <img src="images/logo.png" class="logo-img" alt="ShopElite Logo">
+        <h2>ShopElite</h2>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search products..." onkeyup="searchProducts()">
+        <i class="fas fa-search"></i>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="nav-item" onclick="toggleCompare()"><i class="fas fa-balance-scale"></i> Compare <span id="compare-count" class="badge">0</span></a>
+        <a href="#" class="nav-item" onclick="toggleWishlist()"><i class="fas fa-heart"></i> Wishlist <span id="wishlist-count" class="badge">0</span></a>
+        <a href="cart.html" class="nav-item cart-link">
+            <i class="fas fa-shopping-cart"></i> Cart
+            <span id="cart-count" class="badge">0</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleUserMenu()"><i class="fas fa-user"></i> Account</a>
+    </nav>
+
+    <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="#" onclick="toggleWishlist()"><i class="fas fa-heart"></i> Wishlist</a>
+    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">New Collection 2025</span>
+        <h1 class="hero-title">Premium Lifestyle Products</h1>
+        <p class="hero-subtitle">Discover luxury design at affordable prices</p>
+        <button class="hero-btn" onclick="scrollToProducts()"><i class="fas fa-shopping-bag"></i> Shop Now</button>
+    </div>
+    <div class="hero-overlay"></div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="feature-card">
+        <i class="fas fa-shipping-fast"></i>
+        <h3>Fast Delivery</h3>
+        <p>Quick shipping worldwide</p>
+    </div>
+    <div class="feature-card">
+        <i class="fas fa-lock"></i>
+        <h3>Secure Payment</h3>
+        <p>100% secure transactions</p>
+    </div>
+    <div class="feature-card">
+        <i class="fas fa-undo"></i>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy</p>
+    </div>
+    <div class="feature-card">
+        <i class="fas fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Dedicated customer service</p>
+    </div>
+</section>
+
+<!-- Filter & Sort Section -->
+<section class="filter-section">
+    <div class="filter-container">
+        <div class="filter-header">
+            <h2>Our Products <span id="product-count" class="product-count"></span></h2>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="toggleView('grid')" title="Grid View"><i class="fas fa-th"></i></button>
+                <button class="view-btn" onclick="toggleView('list')" title="List View"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+        <div class="filter-controls">
+            <div class="category-filter">
+                <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+                <button class="filter-btn" onclick="filterByCategory('electronics')">Electronics</button>
+                <button class="filter-btn" onclick="filterByCategory('fashion')">Fashion</button>
+                <button class="filter-btn" onclick="filterByCategory('accessories')">Accessories</button>
+                <button class="filter-btn" onclick="filterByCategory('home')">Home & Living</button>
+                <button class="filter-btn" onclick="filterByCategory('sports')">Sports & Fitness</button>
+                <button class="filter-btn" onclick="filterByCategory('beauty')">Beauty & Care</button>
+                <button class="filter-btn" onclick="filterByCategory('books')">Books & Media</button>
+            </div>
+            <div class="advanced-filters">
+                <div class="price-filter">
+                    <label><i class="fas fa-rupee-sign"></i> Price Range:</label>
+                    <select id="price-range" onchange="filterByPrice()">
+                        <option value="all">All Prices</option>
+                        <option value="0-1000">Under ₹1,000</option>
+                        <option value="1000-5000">₹1,000 - ₹5,000</option>
+                        <option value="5000-20000">₹5,000 - ₹20,000</option>
+                        <option value="20000-50000">₹20,000 - ₹50,000</option>
+                        <option value="50000-999999">Above ₹50,000</option>
+                    </select>
+                </div>
+                <div class="sort-filter">
+                    <select id="sort-select" onchange="sortProducts()">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Grid -->
+<section id="product-list" class="products"></section>
+
+<!-- Wishlist Modal -->
+<div id="wishlist-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+            <span class="close-modal" onclick="toggleWishlist()">&times;</span>
+        </div>
+        <div id="wishlist-items" class="wishlist-grid"></div>
+    </div>
+</div>
+
+<!-- Quick View Modal -->
+<div id="quick-view-modal" class="modal">
+    <div class="modal-content quick-view-content">
+        <span class="close-modal" onclick="closeQuickView()">&times;</span>
+        <div id="quick-view-body" class="quick-view-body"></div>
+    </div>
+</div>
+
+<!-- Compare Modal -->
+<div id="compare-modal" class="modal">
+    <div class="modal-content compare-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-balance-scale"></i> Compare Products</h2>
+            <span class="close-modal" onclick="toggleCompare()">&times;</span>
+        </div>
+        <div id="compare-items" class="compare-grid"></div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="payment-modal" class="modal">
+    <div class="modal-content payment-content">
+        <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+        <div class="payment-body">
+            <h2><i class="fas fa-credit-card"></i> Secure Checkout</h2>
+            <div class="payment-tabs">
+                <button class="payment-tab active" onclick="switchPaymentTab('card')"><i class="fas fa-credit-card"></i> Card</button>
+                <button class="payment-tab" onclick="switchPaymentTab('upi')"><i class="fas fa-mobile-alt"></i> UPI</button>
+                <button class="payment-tab" onclick="switchPaymentTab('wallet')"><i class="fas fa-wallet"></i> Wallet</button>
+                <button class="payment-tab" onclick="switchPaymentTab('cod')"><i class="fas fa-money-bill-wave"></i> COD</button>
+            </div>
+            <div id="payment-forms"></div>
+        </div>
+    </div>
+</div>
+
+<!-- User Account Modal -->
+<div id="user-modal" class="modal">
+    <div class="modal-content user-content">
+        <span class="close-modal" onclick="toggleUserMenu()">&times;</span>
+        <div id="user-body-content"></div>
+    </div>
+</div>
+
+<!-- Login/Register Modal -->
+<div id="auth-modal" class="modal">
+    <div class="modal-content auth-content">
+        <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+        <div class="auth-body">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            <div id="auth-forms"></div>
+        </div>
+    </div>
+</div>
+                <a href="#" onclick="toggleWishlist(); toggleUserMenu();"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="#" onclick="showCoupons()"><i class="fas fa-ticket-alt"></i> Coupons</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Coupon Modal -->
+<div id="coupon-modal" class="modal">
+    <div class="modal-content coupon-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-ticket-alt"></i> Available Coupons</h2>
+            <span class="close-modal" onclick="closeCouponModal()">&times;</span>
+        </div>
+        <div id="coupon-list" class="coupon-list"></div>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loading" class="loading-spinner">
+    <div class="spinner"></div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>ShopElite</h3>
+            <p>Your premium destination for quality products at affordable prices.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <a href="#">Help Center</a>
+            <a href="#">Track Order</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping Info</a>
+        </div>
+        <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for exclusive offers</p>
+            <div class="newsletter">
+                <input type="email" placeholder="Your email">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 ShopElite | Designed by Kush Khandelwal | All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

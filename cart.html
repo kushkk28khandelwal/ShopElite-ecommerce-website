@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart - ShopElite</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top Banner -->
+<div class="top-banner">
+    <p><i class="fas fa-truck"></i> Free Shipping on Orders Over ₹999 | <i class="fas fa-shield-alt"></i> 100% Secure Checkout</p>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <div class="logo-area">
+        <img src="images/logo.png" class="logo-img" alt="ShopElite Logo">
+        <h2>ShopElite</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Continue Shopping</a>
+        <a href="cart.html" class="nav-item cart-link active">
+            <i class="fas fa-shopping-cart"></i> Cart
+            <span id="cart-count" class="badge">0</span>
+        </a>
+    </nav>
+</header>
+
+<!-- Cart Content -->
+<section class="cart-container">
+    <h1 class="cart-title"><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h1>
+    
+    <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items-section">
+            <div id="cart-items" class="cart-items-list"></div>
+            <div id="empty-cart" class="empty-cart" style="display:none;">
+                <i class="fas fa-shopping-cart"></i>
+                <h2>Your cart is empty</h2>
+                <p>Add some products to get started!</p>
+                <a href="index.html" class="btn-primary">Start Shopping</a>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="coupon-section">
+                <input type="text" id="coupon-input" placeholder="Enter coupon code">
+                <button onclick="applyCoupon()"><i class="fas fa-tag"></i> Apply</button>
+            </div>
+            <div id="coupon-applied" class="coupon-applied" style="display:none;"></div>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row" id="discount-row" style="display:none;">
+                <span>Discount:</span>
+                <span id="discount" style="color: #27ae60;">-₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span id="shipping">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (18%):</span>
+                <span id="tax">₹0</span>
+            </div>
+            <hr>
+            <div class="summary-row total-row">
+                <span>Total:</span>
+                <span id="total-price">₹0</span>
+            </div>
+            <div class="savings-info" id="savings-info" style="display:none;">
+                <i class="fas fa-check-circle"></i> You saved <span id="total-savings">₹0</span> on this order!
+            </div>
+            <button class="checkout-btn" onclick="openPaymentModal()"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+            <div class="payment-methods">
+                <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+                <img src="https://img.icons8.com/color/48/mastercard.png" alt="Mastercard">
+                <img src="https://img.icons8.com/color/48/paypal.png" alt="PayPal">
+                <img src="https://img.icons8.com/color/48/google-pay-india.png" alt="GPay">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>ShopElite</h3>
+            <p>Your premium destination for quality products at affordable prices.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+        <div class="footer-section">
+            <h3>Customer Service</h3>
+            <a href="#">Help Center</a>
+            <a href="#">Track Order</a>
+            <a href="#">Returns</a>
+            <a href="#">Shipping Info</a>
+        </div>
+        <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for exclusive offers</p>
+            <div class="newsletter">
+                <input type="email" placeholder="Your email">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 ShopElite | Designed by Kush Khandelwal | All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
